@@ -14,7 +14,20 @@ node server.mjs
 
 Abre [Pasajero](http://127.0.0.1:4173/#pasajero) y [Despacho](http://127.0.0.1:4173/#operador).
 La aplicación usa SQLite en `data/cupo.sqlite` y funciona sin instalar paquetes.
-Crea cuatro salidas de ejemplo para la fecha de Cali.
+Crea salidas de ejemplo en tres rutas para la fecha de Cali.
+
+## Ubicación y rutas
+
+Al abrir Pasajero, la app pide permiso de ubicación, busca la parada más
+cercana y la pone como origen. La posición se usa solo en el navegador y no
+se envía al servidor. Sin permiso, la parada se elige a mano.
+
+Los navegadores solo entregan la ubicación en `127.0.0.1`, `localhost` o
+páginas HTTPS. En un celular conectado por `http://IP-DE-LA-COMPUTADORA:4173`
+la app funciona, pero sin ubicación: para tenerla hay que publicarla con HTTPS.
+
+Las paradas, sus coordenadas y las rutas predeterminadas son ficticias. Se
+definen en `stops` y `routes`, al inicio de `server.mjs`.
 
 Para presentar desde un celular, conecta ambos equipos a la misma red privada.
 Inicia el servidor con `$env:HOST = '0.0.0.0'` y luego `node server.mjs`.
@@ -28,7 +41,7 @@ Despacho es abierto en esta demo.
 
 | Tiempo | Acción |
 | --- | --- |
-| 0:00–0:40 | En el celular, abre Pasajero. Elige Mirador del Río, Centro Urbano Valle y la fecha de hoy. Señala las salidas con cupos, con un solo cupo y agotada. |
+| 0:00–0:40 | En el celular, abre Pasajero. Elige Mirador del Río, Centro Urbano Valle y la fecha de hoy. Compara Ruta Río y Ruta Expresa, y elige Ruta Río. Señala las salidas con cupos, con un solo cupo y agotada. |
 | 0:40–1:20 | Reserva en la salida de las 09:30. Selecciona «Para otra persona», ingresa Camila Demo y muestra el código, la tarifa y la hora de abordaje. |
 | 1:20–2:10 | En la computadora, abre Despacho, presiona Actualizar y abre la lista de las 09:30. Busca a Camila Demo bajo Mirador del Río. Muestra que la salida quedó sin cupos. |
 | 2:10–2:35 | Desde Pasajero, consulta el código y cancela. Actualiza Despacho y muestra que el cupo volvió a estar disponible. |
